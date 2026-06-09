@@ -2,26 +2,33 @@ import SwiftUI
 
 struct FABMenuView: View {
     @Binding var isExpanded: Bool
-    var onVoice: () -> Void
-    var onMenu: () -> Void
+    var onVoice: (() -> Void)? = nil
+    var onMenu: (() -> Void)? = nil
+    @State private var showChatModal: Bool = false
+    @State private var showNewTaskModal: Bool = false
 
     var body: some View {
         ZStack(alignment: .bottomTrailing) {
-            // Димове тло
+            // Dimmed background
             if isExpanded {
                 Color.black.opacity(0.15)
                     .ignoresSafeArea()
-                    .onTapGesture { withAnimation(.spring(response: 0.3)) { isExpanded = false } }
+                    .onTapGesture {
+                        withAnimation(.spring(response: 0.3)) { isExpanded = false }
+                    }
                     .transition(.opacity)
             }
 
             VStack(alignment: .trailing, spacing: 12) {
-                // Меню опції
+                // Menu options
                 if isExpanded {
                     VStack(alignment: .leading, spacing: 0) {
+                        // Chat option
                         Button(action: {
                             withAnimation(.spring(response: 0.3)) { isExpanded = false }
-                            onMenu()
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
+                                showChatModal = true
+                            }
                         }) {
                             HStack(spacing: 12) {
                                 Image(systemName: "bubble.left.and.bubble.right")
@@ -39,9 +46,12 @@ struct FABMenuView: View {
                         Divider()
                             .padding(.horizontal, 12)
 
+                        // Add manually option
                         Button(action: {
                             withAnimation(.spring(response: 0.3)) { isExpanded = false }
-                            onMenu()
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
+                                showNewTaskModal = true
+                            }
                         }) {
                             HStack(spacing: 12) {
                                 Image(systemName: "plus")
@@ -62,15 +72,13 @@ struct FABMenuView: View {
                     .shadow(color: .black.opacity(0.12), radius: 16, x: 0, y: 4)
                     .transition(
                         .asymmetric(
-                            insertion: .scale(scale: 0.85, anchor: .bottomTrailing)
-                                .combined(with: .opacity),
-                            removal: .scale(scale: 0.85, anchor: .bottomTrailing)
-                                .combined(with: .opacity)
+                            insertion: .scale(scale: 0.85, anchor: .bottomTrailing).combined(with: .opacity),
+                            removal: .scale(scale: 0.85, anchor: .bottomTrailing).combined(with: .opacity)
                         )
                     )
                 }
 
-                // FAB кнопка
+                // FAB button
                 Button(action: {
                     withAnimation(.spring(response: 0.35, dampingFraction: 0.7)) {
                         isExpanded.toggle()
@@ -93,6 +101,12 @@ struct FABMenuView: View {
             .padding(.trailing, 20)
             .padding(.bottom, 90)
         }
+        // Використовуємо .sheet — iOS сам піднімає клавіатуру і не перекриває таб бар
+        .sheet(isPresented: $showChatModal) {
+            AIChatSheetView(isPresented: $showChatModal)
+        }
+        .sheet(isPresented: $showNewTaskModal) {
+            NewTaskModalView(isPresented: $showNewTaskModal)
+        }
     }
 }
-
