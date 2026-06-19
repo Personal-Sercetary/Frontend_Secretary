@@ -101,7 +101,6 @@ struct FABMenuView: View {
             .padding(.trailing, 20)
             .padding(.bottom, 90)
         }
-        // Використовуємо .sheet — iOS сам піднімає клавіатуру і не перекриває таб бар
         .sheet(isPresented: $showChatModal) {
             AIChatSheetView(isPresented: $showChatModal)
         }

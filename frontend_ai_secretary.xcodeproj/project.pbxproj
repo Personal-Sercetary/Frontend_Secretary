@@ -17,6 +17,9 @@
 		FA9EB6932FCAD77C00D070EA /* UINavigationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA9EB6922FCAD76800D070EA /* UINavigationController.swift */; };
 		FA9EB6952FCAD7DA00D070EA /* hideKeyboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA9EB6942FCAD7D800D070EA /* hideKeyboard.swift */; };
 		FA9EB6C52FCC74E400D070EA /* TasksModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA9EB6C42FCC74DC00D070EA /* TasksModel.swift */; };
+		FAC41EF82FE5326C001ACA9E /* AIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAC41EF22FE5326C001ACA9E /* AIService.swift */; };
+		FAC41EF92FE5326C001ACA9E /* ChatMessageModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAC41EF32FE5326C001ACA9E /* ChatMessageModel.swift */; };
+		FAC41EFE2FE534E7001ACA9E /* ChatViewExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAC41EFC2FE534E7001ACA9E /* ChatViewExtensions.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -28,6 +31,9 @@
 		FA9EB6922FCAD76800D070EA /* UINavigationController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UINavigationController.swift; sourceTree = "<group>"; };
 		FA9EB6942FCAD7D800D070EA /* hideKeyboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = hideKeyboard.swift; sourceTree = "<group>"; };
 		FA9EB6C42FCC74DC00D070EA /* TasksModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TasksModel.swift; sourceTree = "<group>"; };
+		FAC41EF22FE5326C001ACA9E /* AIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIService.swift; sourceTree = "<group>"; };
+		FAC41EF32FE5326C001ACA9E /* ChatMessageModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessageModel.swift; sourceTree = "<group>"; };
+		FAC41EFC2FE534E7001ACA9E /* ChatViewExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatViewExtensions.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -54,6 +60,11 @@
 		FA9EB6CC2FCC76B600D070EA /* MainTab */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = MainTab;
+			sourceTree = "<group>";
+		};
+		FAC41F002FE53569001ACA9E /* ChatAi */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = ChatAi;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -123,6 +134,7 @@
 			children = (
 				FA9EB6522FC6437600D070EA /* Config.xcconfig */,
 				FA9EB6562FC6437600D070EA /* SupabaseManager.swift */,
+				FAC41EF22FE5326C001ACA9E /* AIService.swift */,
 			);
 			path = Core;
 			sourceTree = "<group>";
@@ -138,6 +150,7 @@
 		FA9EB6622FC6448100D070EA /* ViewModels */ = {
 			isa = PBXGroup;
 			children = (
+				FAC41F002FE53569001ACA9E /* ChatAi */,
 				FA9EB6712FC7849D00D070EA /* Auth */,
 			);
 			path = ViewModels;
@@ -148,6 +161,7 @@
 			children = (
 				FA9EB6942FCAD7D800D070EA /* hideKeyboard.swift */,
 				FA9EB6922FCAD76800D070EA /* UINavigationController.swift */,
+				FAC41EFC2FE534E7001ACA9E /* ChatViewExtensions.swift */,
 			);
 			path = Extensions;
 			sourceTree = "<group>";
@@ -167,6 +181,7 @@
 			isa = PBXGroup;
 			children = (
 				FA9EB6C42FCC74DC00D070EA /* TasksModel.swift */,
+				FAC41EF32FE5326C001ACA9E /* ChatMessageModel.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -192,6 +207,7 @@
 				FA9EB67F2FC8A1DD00D070EA /* Components */,
 				FA9EB6962FCAEC8200D070EA /* Home */,
 				FA9EB6CC2FCC76B600D070EA /* MainTab */,
+				FAC41F002FE53569001ACA9E /* ChatAi */,
 			);
 			name = frontend_ai_secretary;
 			packageProductDependencies = (
@@ -258,10 +274,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FAC41EFE2FE534E7001ACA9E /* ChatViewExtensions.swift in Sources */,
 				FA9EB6592FC6437600D070EA /* frontend_ai_secretaryApp.swift in Sources */,
 				FA9EB6932FCAD77C00D070EA /* UINavigationController.swift in Sources */,
 				FA9EB65B2FC6437600D070EA /* SupabaseManager.swift in Sources */,
 				FA9EB6C52FCC74E400D070EA /* TasksModel.swift in Sources */,
+				FAC41EF82FE5326C001ACA9E /* AIService.swift in Sources */,
+				FAC41EF92FE5326C001ACA9E /* ChatMessageModel.swift in Sources */,
 				FA9EB6952FCAD7DA00D070EA /* hideKeyboard.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

@@ -5,9 +5,7 @@ struct TaskCardView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            // Top row: progress bar + time
             HStack {
-                // Progress indicator (colored pill)
                 RoundedRectangle(cornerRadius: 4)
                     .fill(Color("accent").opacity(0.6))
                     .frame(width: 60, height: 6)
@@ -19,18 +17,13 @@ struct TaskCardView: View {
                     .foregroundColor(Color("tx-2"))
             }
 
-            // Title
             Text(task.title)
                 .font(.headline)
                 .fontWeight(.semibold)
                 .foregroundColor(Color("tx-1"))
-
-            // Subtitle
             Text(task.subtitle)
                 .font(.subheadline)
                 .foregroundColor(Color("tx-3"))
-
-            // Bottom badge
             if task.type == .personal {
                 HStack(spacing: 6) {
                     Text("ОСОБИСТЕ")
@@ -46,13 +39,10 @@ struct TaskCardView: View {
                         .font(.subheadline)
                         .foregroundColor(Color("tx-2"))
                 }
-                // Override top time for personal card layout
             }
 
             Divider()
                 .background(Color("bd-1"))
-
-            // Meta info
             HStack(spacing: 4) {
                 if let duration = task.duration {
                     Image(systemName: "clock")

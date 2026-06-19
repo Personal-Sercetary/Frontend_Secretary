@@ -9,16 +9,12 @@ struct SignIn: View {
     
     var body: some View {
         ZStack {
-            // 1. Головний фон екрану
             Color("bg-1").ignoresSafeArea()
             
-            // 📦 2. ГОЛОВНА КАРТКА
             VStack {
-                
-                // --- БЛОК 1: Заголовок ---
                 VStack(alignment: .leading, spacing: 15) {
                     Text("Welcome")
-                        .foregroundColor(Color("tx-1")) // Перевір, чи є в тебе розширення Color, або юзай Color("titleText")
+                        .foregroundColor(Color("tx-1"))
                         .font(.largeTitle)
                         .fontWeight(.bold)
                     Text("Continue your journey with rooted warmth. Please enter your details below.")
@@ -27,13 +23,11 @@ struct SignIn: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 
-                Spacer() 
+                Spacer()
                 
-                // --- БЛОК 2: Форма введення ---
                 VStack(spacing: 35) {
                         VStack(alignment: .leading, spacing: 15) {
-                            
-                            // 1. Поле Email
+                          
                             CustomInputField(
                                 title: "Email address",
                                 iconName: "envelope",
@@ -43,19 +37,17 @@ struct SignIn: View {
                                 textContentType: .emailAddress
                             )
                             
-                            // 2. Поле Password
                             CustomInputField(
                                 title: "Password",
                                 iconName: "lock",
                                 placeholder: "Enter your password",
                                 text: $password,
-                                isPassword: true, // Вмикає режим пароля (крапки + око)
+                                isPassword: true,
                                 textContentType: .password
                             )
                             
                         }
                     
-                    // Чекбокс та "Забули пароль"
                     HStack {
                         Toggle("", isOn: $stayLoggedIn)
                             .toggleStyle(SwitchToggleStyle(tint: .accentColor))
@@ -77,7 +69,7 @@ struct SignIn: View {
                             .foregroundColor(.red)
                             .font(.caption)
                     }
-                    // Кнопка входу
+                    
                     if viewModel.isLoading {
                         ProgressView().padding()
                     } else {
@@ -103,9 +95,8 @@ struct SignIn: View {
                     .disabled(viewModel.isLoading)
                 }
                 
-                Spacer() // 🟢 3. Штовхає текст реєстрації в самий низ картки
+                Spacer()
                 
-                // --- БЛОК 4: Перехід на реєстрацію ---
                 HStack {
                     Text("Don't have an account?")
                         .foregroundColor(.secondary)
@@ -119,18 +110,17 @@ struct SignIn: View {
                 
             }
             .padding(.horizontal,24)
-            .padding(.vertical,60)// Внутрішні відступи
-            .frame(maxWidth: .infinity, maxHeight: .infinity) // Розтягуємо на весь екран
-            .background(Color("bg-2")) // Світлий фон картки
-            .cornerRadius(35) // Закруглення
+            .padding(.vertical,60)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(Color("bg-2"))
+            .cornerRadius(35)
             .overlay(
                 RoundedRectangle(cornerRadius: 35)
-                    .stroke(Color(.separator), lineWidth: 2) // Можеш змінити колір та товщину
+                    .stroke(Color(.separator), lineWidth: 2)
             )
-            .padding(16) // Зовнішні відступи від країв телефона
+            .padding(16) 
             .onTapGesture {
-                hideKeyboard() // 👈 Клавіатура ховатиметься при кліку на саму картку (поза полями)
-            }
+                hideKeyboard()            }
         }
         .navigationBarHidden(true)
     }

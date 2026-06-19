@@ -20,7 +20,6 @@ struct HomeView: View {
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 20) {
 
-                    // HEADER
                     HStack(alignment: .center) {
                         Image(systemName: "person.circle.fill")
                             .resizable()
@@ -53,15 +52,12 @@ struct HomeView: View {
                     .padding(.horizontal)
                     .padding(.top, 16)
 
-                    // OCCUPANCY CARD
                     OccupancyCardView()
                         .padding(.horizontal)
 
-                    // FILTER TABS
                     FilterTabsView(selected: $selectedFilter)
                         .padding(.horizontal)
 
-                    // TASKS HEADER
                     HStack {
                         Text("Daily Tasks")
                             .font(.title3)
@@ -74,7 +70,6 @@ struct HomeView: View {
                     }
                     .padding(.horizontal)
 
-                    // TASK CARDS
                     VStack(spacing: 12) {
                         ForEach(filteredTasks) { task in
                             TaskCardView(task: task)
@@ -82,22 +77,17 @@ struct HomeView: View {
                     }
                     .padding(.horizontal)
 
-                    // AI OPTIMIZATION BANNER
                     AIOptimizationBanner()
                         .padding(.horizontal)
 
                     Spacer(minLength: 120)
                 }
             }
-
-            // FAB з меню
             FABMenuView(
                 isExpanded: $isFABExpanded,
                 onVoice: {
-                    // TODO: запуск голосового вводу
                 },
                 onMenu: {
-                    // TODO: відкрити чат або форму
                 }
             )
         }

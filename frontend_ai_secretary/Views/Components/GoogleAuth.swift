@@ -9,11 +9,6 @@ struct SocialSignInButton: View {
             Task { await action() }
         }) {
             HStack {
-                // Переконайся, що в Assets є "google_logo"
-//                Image("google_logo")
-//                    .resizable()
-//                    .scaledToFit()
-//                    .frame(width: 24, height: 24)
                 Text(text)
                     .foregroundColor(.black)
                     .font(.body)

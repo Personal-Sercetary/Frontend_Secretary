@@ -32,10 +32,10 @@ class AuthViewModel: ObservableObject {
         
         do {
             try await SupabaseManager.client.auth.signIn(email: email, password: password)
-            print("✅ SignUp response: ")
+            print(" SignUp response: ")
             isAuthenticated = true
         } catch {
-            errorMessage = error.localizedDescription // Ось так ми дістаємо текст помилки
+            errorMessage = error.localizedDescription 
         }
     }
      
@@ -49,10 +49,10 @@ class AuthViewModel: ObservableObject {
                 email: email,
                 password: password
             )
-            print("✅ SignUp response: \(response)")
+            print(" SignUp response: \(response)")
             isAuthenticated = true
         } catch {
-            print("❌ SignUp error: \(error)")
+            print(" SignUp error: \(error)")
             errorMessage = error.localizedDescription
         }
     }
@@ -69,7 +69,6 @@ class AuthViewModel: ObservableObject {
         }
         
         do {
-            // 1. Нативний Google Sign In
             let result = try await GIDSignIn.sharedInstance.signIn(
                 withPresenting: rootViewController
             )
@@ -78,8 +77,6 @@ class AuthViewModel: ObservableObject {
                 errorMessage = "Не вдалось отримати токен"
                 return
             }
-            
-            // 2. Передаємо токен в Supabase
             try await SupabaseManager.client.auth.signInWithIdToken(
                 credentials: .init(
                     provider: .google,
@@ -100,18 +97,13 @@ class AuthViewModel: ObservableObject {
             defer { isLoading = false }
             
             do {
-                // 1. Виходимо з Supabase
                 try await SupabaseManager.client.auth.signOut()
-                
-                // 2. Виходимо з локального Google SDK (щоб забути обраний акаунт)
                 GIDSignIn.sharedInstance.signOut()
-                
-                // 3. Змінюємо стан додатку
                 isAuthenticated = false
-                print("✅ Користувач успішно вийшов")
+                print(" Користувач успішно вийшов")
             } catch {
                 errorMessage = error.localizedDescription
-                print("❌ Помилка виходу: \(error)")
+                print(" Помилка виходу: \(error)")
             }
         }
 }

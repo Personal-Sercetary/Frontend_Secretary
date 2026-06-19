@@ -297,7 +297,6 @@ struct NewTaskModalView: View {
     }
 
     private func createTask() {
-        // Handle task creation here
         dismiss()
     }
 }

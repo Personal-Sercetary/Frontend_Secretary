@@ -5,7 +5,6 @@ struct OccupancyCardView: View {
 
     var body: some View {
         HStack(spacing: 20) {
-            // Circular Progress
             ZStack {
                 Circle()
                     .stroke(Color("accent").opacity(0.15), lineWidth: 10)
@@ -32,8 +31,6 @@ struct OccupancyCardView: View {
                 Text("\(Int((1 - percent) * 100))% availability remaining")
                     .font(.subheadline)
                     .foregroundColor(Color("tx-2"))
-
-                // Status Badge
                 HStack(spacing: 6) {
                     Circle()
                         .fill(Color("accent"))
