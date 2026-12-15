@@ -6,22 +6,8 @@ struct AuthView: View {
     var body: some View {
         Group {
             if viewModel.isAuthenticated {
-                // ТУТ БУДЕ ТВІЙ ГОЛОВНИЙ ЕКРАН ДОДАТКА
-                VStack {
-                    Text("Вітаємо в AI Secretary!")
-                        .font(.title)
-                    Button(action: {
-                        Task {
-                            await viewModel.signOut()
-                        }
-                    }) {
-                        Text("Вийти")
-                            .foregroundColor(.red)
-                    }
-                    .padding()
-                }
+                MainTabView()
             } else {
-                // Якщо не авторизований - показуємо навігаційний стек авторизації
                 NavigationStack {
                     SignIn(viewModel: viewModel)
                 }

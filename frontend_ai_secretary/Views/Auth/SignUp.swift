@@ -1,15 +1,13 @@
 import SwiftUI
 
 struct SignUp: View {
-    @Environment(\.dismiss) var dismiss // Для повернення назад
+    @Environment(\.dismiss) var dismiss
     @ObservedObject var viewModel: AuthViewModel
     
     @State private var email = ""
     @State private var password = ""
     @State private var confirmPassword = ""
     @State private var localError: String? = nil
-    
-    // Змінні для показу/приховування паролів
     @State private var isPasswordVisible: Bool = false
     @State private var isConfirmPasswordVisible: Bool = false
 
@@ -21,11 +19,7 @@ struct SignUp: View {
                 .onTapGesture {
                     hideKeyboard()
                 }
-
-            // 📦 2. ГОЛОВНА КАРТКА
             VStack {
-                
-                // --- БЛОК 1: Заголовок та кнопка назад ---
                 VStack(alignment: .leading, spacing: 15) {
                     Button(action: { dismiss() }) {
                         Image(systemName: "chevron.left")
@@ -41,13 +35,11 @@ struct SignUp: View {
                     
                     Text("Join AI Secretary today. Please enter your details below.")
                         .font(.subheadline)
-                        .foregroundColor(.text)
+                        .foregroundColor(Color("tx-2"))
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 
-                Spacer() // 🟢 Розподіл простору
-                
-                // --- БЛОК 2: Форма введення ---
+                Spacer()
                 VStack(spacing: 35) {
                     VStack(alignment: .leading, spacing: 15) {
                         
@@ -79,14 +71,14 @@ struct SignUp: View {
                                     isPassword: true,
                                     textContentType: .newPassword
                                 )
-                        // --- ПОМИЛКИ ---
+                       
                         if let error = localError ?? viewModel.errorMessage {
                             Text(error)
                                 .foregroundColor(.red)
                                 .font(.caption)
                         }
                         
-                        // --- КНОПКА РЕЄСТРАЦІЇ ---
+                       
                         if viewModel.isLoading {
                             ProgressView()
                                 .frame(maxWidth: .infinity)
@@ -106,9 +98,8 @@ struct SignUp: View {
                     }
                 }
                 
-                Spacer() // 🟢 2. Розподіл простору
+                Spacer()
                 
-                // --- БЛОК 3: Альтернативний вхід ---
                 VStack(spacing: 25) {
                     HStack {
                         Rectangle().frame(height: 0.5).foregroundColor(Color(.separator))
@@ -122,14 +113,13 @@ struct SignUp: View {
                     .disabled(viewModel.isLoading)
                 }
                 
-                Spacer() // 🟢 3. Розподіл простору
+                Spacer()
                 
-                // --- БЛОК 4: Перехід на логін та Умови ---
                 VStack(spacing: 20) {
                     HStack {
                         Text("Already have an account?")
                             .foregroundColor(.secondary)
-                        Button(action: { dismiss() }) { // Повертає на сторінку входу
+                        Button(action: { dismiss() }) {
                             Text("Login")
                                 .fontWeight(.bold)
                                 .foregroundColor(Color("tx-1"))
@@ -145,7 +135,6 @@ struct SignUp: View {
                 }
                 
             }
-            // Налаштування контейнера (картки)
             .padding(.horizontal, 24)
             .padding(.vertical, 40)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -153,7 +142,7 @@ struct SignUp: View {
             .cornerRadius(35)
             .overlay(
                 RoundedRectangle(cornerRadius: 35)
-                    .stroke(Color(.separator), lineWidth: 1) // Можеш змінити колір та товщину
+                    .stroke(Color(.separator), lineWidth: 1) 
             )
             .padding(16)
             .onTapGesture {

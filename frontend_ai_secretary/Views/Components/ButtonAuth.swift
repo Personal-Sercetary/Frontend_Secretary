@@ -5,7 +5,7 @@ struct PrimaryButtonStyle: ButtonStyle {
         configuration.label
             .frame(maxWidth: .infinity)
             .padding()
-            .background(Color.button) // Чорна кнопка як на макеті
+            .background(Color.button) 
             .foregroundColor(.white)
             .font(.headline)
             .cornerRadius(12)

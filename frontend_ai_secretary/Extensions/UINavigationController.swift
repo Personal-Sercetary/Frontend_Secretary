@@ -6,7 +6,6 @@ extension UINavigationController: @retroactive UIGestureRecognizerDelegate {
     }
 
     public func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
-        // Дозволяємо свайп тільки якщо в стеку більше одного екрану (щоб не закрити головний екран)
         return viewControllers.count > 1
     }
 }
