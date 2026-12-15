@@ -2,10 +2,10 @@ import SwiftUI
 
 struct HomeView: View {
     @State private var selectedFilter: FilterTab = .all
-    @State private var tasks = TaskModel.mockTasks
+    @State private var tasks = TaskItem.mockTasks
     @State private var isFABExpanded: Bool = false
 
-    var filteredTasks: [TaskModel] {
+    var filteredTasks: [TaskItem] {
         switch selectedFilter {
         case .all: return tasks
         case .professional: return tasks.filter { $0.type == .professional }

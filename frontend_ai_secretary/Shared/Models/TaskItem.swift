@@ -4,7 +4,7 @@ enum TaskType {
     case professional, personal
 }
 
-struct TaskModel: Identifiable {
+struct TaskItem: Identifiable {
     let id = UUID()
     let title: String
     let subtitle: String
@@ -14,9 +14,9 @@ struct TaskModel: Identifiable {
     let priority: String?
 }
 
-extension TaskModel {
-    static let mockTasks: [TaskModel] = [
-        TaskModel(
+extension TaskItem {
+    static let mockTasks: [TaskItem] = [
+        TaskItem(
             title: "Підготовка до дзвінка",
             subtitle: "Клієнт: Tech Solutions",
             timeString: "9:00 AM",
@@ -24,7 +24,7 @@ extension TaskModel {
             duration: "1h duration",
             priority: nil
         ),
-        TaskModel(
+        TaskItem(
             title: "Відповісти клієнтам",
             subtitle: "Оновити статус проектів",
             timeString: "11:30 AM",

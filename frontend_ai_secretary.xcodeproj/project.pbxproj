@@ -15,7 +15,7 @@
 		FA9EB65D2FC6437600D070EA /* Config.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = FA9EB6522FC6437600D070EA /* Config.xcconfig */; };
 		FA9EB6792FC8309700D070EA /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = FA9EB6782FC8309700D070EA /* GoogleSignIn */; };
 		FA9EB67B2FC8309700D070EA /* GoogleSignInSwift in Frameworks */ = {isa = PBXBuildFile; productRef = FA9EB67A2FC8309700D070EA /* GoogleSignInSwift */; };
-		FA9EB6932FCAD77C00D070EA /* UINavigationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA9EB6922FCAD76800D070EA /* UINavigationController.swift */; };
+		FA9EB6932FCAD77C00D070EA /* UINavigationController+SwipeBack.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA9EB6922FCAD76800D070EA /* UINavigationController+SwipeBack.swift */; };
 		FA9EB6952FCAD7DA00D070EA /* View+HideKeyboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA9EB6942FCAD7D800D070EA /* View+HideKeyboard.swift */; };
 		FAC41EFE2FE534E7001ACA9E /* ChatExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAC41EFC2FE534E7001ACA9E /* ChatExtensions.swift */; };
 /* End PBXBuildFile section */
@@ -27,7 +27,7 @@
 		FA9EB6512FC6437600D070EA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		FA9EB6522FC6437600D070EA /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
 		FA9EB6542FC6437600D070EA /* frontend_ai_secretaryApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = frontend_ai_secretaryApp.swift; sourceTree = "<group>"; };
-		FA9EB6922FCAD76800D070EA /* UINavigationController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UINavigationController.swift; sourceTree = "<group>"; };
+		FA9EB6922FCAD76800D070EA /* UINavigationController+SwipeBack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UINavigationController+SwipeBack.swift"; sourceTree = "<group>"; };
 		FA9EB6942FCAD7D800D070EA /* View+HideKeyboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+HideKeyboard.swift"; sourceTree = "<group>"; };
 		FAC41EFC2FE534E7001ACA9E /* ChatExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatExtensions.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -178,7 +178,7 @@
 			isa = PBXGroup;
 			children = (
 				FA9EB6942FCAD7D800D070EA /* View+HideKeyboard.swift */,
-				FA9EB6922FCAD76800D070EA /* UINavigationController.swift */,
+				FA9EB6922FCAD76800D070EA /* UINavigationController+SwipeBack.swift */,
 				FAC41EFC2FE534E7001ACA9E /* ChatExtensions.swift */,
 			);
 			path = Extensions;
@@ -278,7 +278,7 @@
 			files = (
 				FAC41EFE2FE534E7001ACA9E /* ChatExtensions.swift in Sources */,
 				FA9EB6592FC6437600D070EA /* frontend_ai_secretaryApp.swift in Sources */,
-				FA9EB6932FCAD77C00D070EA /* UINavigationController.swift in Sources */,
+				FA9EB6932FCAD77C00D070EA /* UINavigationController+SwipeBack.swift in Sources */,
 				FA9EB6952FCAD7DA00D070EA /* View+HideKeyboard.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct TaskCardView: View {
-    let task: TaskModel
+    let task: TaskItem
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
