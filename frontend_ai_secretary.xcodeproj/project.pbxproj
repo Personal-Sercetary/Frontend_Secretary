@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		FA6188EC30D1A25300CE5B15 /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = FA6188EB30D1A23200CE5B15 /* .gitignore */; };
+		FA6188F130D1A3DA00CE5B15 /* Config.example.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = FA6188F030D1A3DA00CE5B15 /* Config.example.xcconfig */; };
 		FA9EB64B2FC63F1B00D070EA /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = FA9EB64A2FC63F1B00D070EA /* Supabase */; };
 		FA9EB6592FC6437600D070EA /* frontend_ai_secretaryApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA9EB6542FC6437600D070EA /* frontend_ai_secretaryApp.swift */; };
 		FA9EB65B2FC6437600D070EA /* SupabaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA9EB6562FC6437600D070EA /* SupabaseManager.swift */; };
@@ -23,6 +25,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		FA6188EB30D1A23200CE5B15 /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
+		FA6188F030D1A3DA00CE5B15 /* Config.example.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.example.xcconfig; sourceTree = "<group>"; };
 		FA9EB62C2FC634F500D070EA /* frontend_ai_secretary.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = frontend_ai_secretary.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FA9EB6512FC6437600D070EA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		FA9EB6522FC6437600D070EA /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
@@ -125,6 +129,7 @@
 				FA9EB6632FC6449D00D070EA /* Extensions */,
 				FA9EB65F2FC6445600D070EA /* Core */,
 				FA9EB6602FC6445C00D070EA /* Resources */,
+				FA6188EB30D1A23200CE5B15 /* .gitignore */,
 			);
 			path = frontend_ai_secretary;
 			sourceTree = "<group>";
@@ -132,6 +137,7 @@
 		FA9EB65F2FC6445600D070EA /* Core */ = {
 			isa = PBXGroup;
 			children = (
+				FA6188F030D1A3DA00CE5B15 /* Config.example.xcconfig */,
 				FA9EB6522FC6437600D070EA /* Config.xcconfig */,
 				FA9EB6562FC6437600D070EA /* SupabaseManager.swift */,
 				FAC41EF22FE5326C001ACA9E /* AIService.swift */,
@@ -262,7 +268,9 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FA6188F130D1A3DA00CE5B15 /* Config.example.xcconfig in Resources */,
 				FA9EB65C2FC6437600D070EA /* Assets.xcassets in Resources */,
+				FA6188EC30D1A25300CE5B15 /* .gitignore in Resources */,
 				FA9EB65D2FC6437600D070EA /* Config.xcconfig in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

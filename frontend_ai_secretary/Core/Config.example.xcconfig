@@ -1,0 +1,5 @@
+// Скопіюй цей файл у Config.xcconfig і встав свої значення.
+// Config.xcconfig в git не потрапляє.
+
+SUPABASE_URL = https:/$()/YOUR_PROJECT_ID.supabase.co
+SUPABASE_ANON_KEY = YOUR_ANON_KEY
